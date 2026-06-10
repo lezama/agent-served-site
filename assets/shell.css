@@ -1,0 +1,46 @@
+html, body {
+	margin: 0;
+	height: 100%;
+	background: #fbf7f0;
+}
+
+#ass-frame {
+	border: 0;
+	width: 100vw;
+	height: 100vh;
+	display: block;
+	background: #fff;
+}
+
+.ass-status[hidden] {
+	display: none;
+}
+
+.ass-status {
+	position: fixed;
+	top: 1rem;
+	right: 1rem;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	background: #1b3a4b;
+	color: #fff;
+	padding: .5rem .9rem;
+	border-radius: 999px;
+	font: 14px/1.2 system-ui, -apple-system, sans-serif;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+}
+
+.ass-spinner {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, .3);
+	border-top-color: #e76f51;
+	animation: ass-spin .7s linear infinite;
+}
+
+@keyframes ass-spin {
+	to { transform: rotate(360deg); }
+}
