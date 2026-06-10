@@ -17,8 +17,11 @@ class Prompt {
 	 * The system instruction. Defines the site (via the spec) and the strict
 	 * output/interaction contract the shell relies on.
 	 */
-	public static function system_instruction( ?string $spec_slug = null ): string {
-		$spec = Site_Spec::load( $spec_slug );
+	public static function system_instruction( ?string $spec_slug = null, ?string $spec_text = null ): string {
+		// A visitor-supplied spec (from the in-page editor) wins over a preset slug.
+		$spec = ( null !== $spec_text && '' !== trim( $spec_text ) )
+			? $spec_text
+			: Site_Spec::load( $spec_slug );
 
 		$instruction = <<<PROMPT
 You are the live rendering engine for a website. There are no templates and no fixed pages — you generate the HTML for each page on demand, reacting to what the visitor does.

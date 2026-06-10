@@ -11,14 +11,18 @@
 	'use strict';
 
 	var cfg = window.ASS_CONFIG || {};
+	var specs = cfg.specs || {};
 	var frame = document.getElementById('ass-frame');
 	var statusEl = document.getElementById('ass-status');
 	var statusText = document.getElementById('ass-status-text');
 	var sessionId = null;
 	var busy = false;
+	var hasRendered = false;
+	// The active spec markdown — this IS the site. Seeded from the selected preset.
+	var specText = (specs[cfg.specType] && specs[cfg.specType].text) || '';
 
 	function showStatus(text) {
-		statusText.textContent = text || 'Generating…';
+		statusText.textContent = text || 'Loading…';
 		statusEl.hidden = false;
 	}
 
@@ -31,7 +35,7 @@
 			return;
 		}
 		busy = true;
-		showStatus(payload.event === 'load' ? 'Building the site…' : 'Generating…');
+		showStatus('Loading…');
 
 		var headers = { 'Content-Type': 'application/json' };
 		if (cfg.nonce) {
@@ -46,7 +50,7 @@
 				agent: cfg.agent,
 				message: JSON.stringify(payload),
 				session_id: sessionId,
-				client_context: { spec_type: cfg.specType || null }
+				client_context: { spec_type: cfg.specType || null, spec_text: specText || null }
 			})
 		})
 			.then(function (r) {
@@ -65,6 +69,7 @@
 					sessionId = res.body.session_id;
 				}
 				renderHtml((res.body && res.body.reply) || '');
+				hasRendered = true;
 			})
 			.catch(function (e) {
 				busy = false;
@@ -182,18 +187,61 @@
 		}, true);
 	}
 
-	// Site-type switcher: changing it reloads with ?type=<slug>, which starts a
-	// fresh session rendered from the chosen spec.
-	var typeSelect = document.getElementById('ass-type');
-	if (typeSelect) {
-		typeSelect.addEventListener('change', function () {
-			var url = new URL(window.location.href);
-			url.searchParams.set('served', '1');
-			url.searchParams.set('type', typeSelect.value);
-			window.location.href = url.toString();
+	// ─── Spec editor modal ───────────────────────────────────────────
+	var modal = document.getElementById('ass-modal');
+	var specInput = document.getElementById('ass-spec');
+	var chips = document.getElementById('ass-presets');
+	var editBtn = document.getElementById('ass-edit');
+	var buildBtn = document.getElementById('ass-build');
+	var closeBtn = document.getElementById('ass-close');
+
+	// Build a chip per preset (skip the empty "custom" placeholder).
+	Object.keys(specs).forEach(function (slug) {
+		var spec = specs[slug];
+		if (!spec || (slug === 'custom' && !spec.text)) {
+			return;
+		}
+		var chip = document.createElement('button');
+		chip.type = 'button';
+		chip.className = 'ass-chip';
+		chip.textContent = spec.label || slug;
+		chip.addEventListener('click', function () {
+			specInput.value = spec.text || '';
+			cfg.specType = slug;
+			specInput.focus();
 		});
+		chips.appendChild(chip);
+	});
+
+	function openModal() {
+		specInput.value = specText;
+		modal.hidden = false;
+		specInput.focus();
 	}
 
-	// Kick off the first render.
-	sendEvent({ event: 'load', route: '/' });
+	function closeModal() {
+		modal.hidden = true;
+	}
+
+	function buildFromEditor() {
+		specText = specInput.value;
+		closeModal();
+		sessionId = null; // New spec → fresh session.
+		sendEvent({ event: 'load', route: '/' });
+	}
+
+	editBtn.addEventListener('click', openModal);
+	buildBtn.addEventListener('click', buildFromEditor);
+	closeBtn.addEventListener('click', function () {
+		// On the very first open there's nothing rendered yet — closing builds the
+		// current spec so the visitor never lands on a blank page.
+		if (hasRendered) {
+			closeModal();
+		} else {
+			buildFromEditor();
+		}
+	});
+
+	// Open the editor on entry: the spec is the first thing the visitor sees.
+	openModal();
 })();

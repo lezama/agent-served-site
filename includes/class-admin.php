@@ -85,7 +85,7 @@ class Admin {
 								<?php endforeach; ?>
 							</select>
 							<p class="description">
-								<?php esc_html_e( 'Visitors can also switch live via the picker on the site, or with a ?type=<slug> URL parameter.', 'agent-served-site' ); ?>
+								<?php esc_html_e( 'This is the spec the in-page editor opens with by default. Visitors can edit it live (or load another preset) from the editor, and ?type=<slug> preselects one.', 'agent-served-site' ); ?>
 							</p>
 						</td>
 					</tr>

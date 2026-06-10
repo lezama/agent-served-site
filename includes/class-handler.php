@@ -36,6 +36,9 @@ class Handler {
 	const RPH_PER_IP   = 80;   // requests per IP per hour
 	const RPD_GLOBAL   = 600;  // total requests per day across all visitors
 
+	/** Max length of a visitor-supplied spec from the in-page editor. */
+	const MAX_SPEC_CHARS = 8000;
+
 	public static function register(): void {
 		add_filter(
 			'wp_agent_chat_handler',
@@ -80,13 +83,16 @@ class Handler {
 
 		$client_context = is_array( $input['client_context'] ?? null ) ? $input['client_context'] : array();
 		$spec_slug      = isset( $client_context['spec_type'] ) ? sanitize_key( (string) $client_context['spec_type'] ) : null;
+		// A visitor-supplied spec from the in-page editor (length-bounded). Plain
+		// text fed to the model, not rendered as HTML, so no escaping — just a cap.
+		$spec_text = isset( $client_context['spec_text'] ) ? mb_substr( (string) $client_context['spec_text'], 0, self::MAX_SPEC_CHARS ) : '';
 
 		$event_json = (string) ( $input['message'] ?? '' );
 		$history    = Session_Store::get_messages( $session_id );
 		$messages   = Prompt::messages( $history, $event_json );
 
 		$builder = wp_ai_client_prompt( $messages )
-			->using_system_instruction( Prompt::system_instruction( $spec_slug ) )
+			->using_system_instruction( Prompt::system_instruction( $spec_slug, $spec_text ) )
 			->using_max_tokens( self::MAX_TOKENS );
 
 		$preference = Prompt::model_preference();
