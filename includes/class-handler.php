@@ -26,6 +26,16 @@ class Handler {
 	 */
 	const MAX_TOKENS = 4000;
 
+	/**
+	 * Abuse caps for a public demo. The chat endpoint is open to anonymous
+	 * visitors, so each render is an LLM call on the site's API key — without a
+	 * ceiling a bot could drain it. Counts live in short-lived transients.
+	 * Override via the matching constants in wp-config.php.
+	 */
+	const RPM_PER_IP   = 12;   // requests per IP per minute
+	const RPH_PER_IP   = 80;   // requests per IP per hour
+	const RPD_GLOBAL   = 600;  // total requests per day across all visitors
+
 	public static function register(): void {
 		add_filter(
 			'wp_agent_chat_handler',
@@ -54,14 +64,29 @@ class Handler {
 			);
 		}
 
+		$limited = self::rate_limit();
+		if ( is_wp_error( $limited ) ) {
+			// Return a friendly on-brand "limit reached" page rather than an error,
+			// so the demo degrades gracefully instead of looking broken.
+			return array(
+				'session_id' => (string) ( $input['session_id'] ?? wp_generate_uuid4() ),
+				'reply'      => self::limit_page( $limited->get_error_message() ),
+				'completed'  => true,
+				'metadata'   => array( 'agent' => SLUG, 'rate_limited' => true ),
+			);
+		}
+
 		$session_id = Session_Store::ensure( (string) ( $input['session_id'] ?? '' ) );
+
+		$client_context = is_array( $input['client_context'] ?? null ) ? $input['client_context'] : array();
+		$spec_slug      = isset( $client_context['spec_type'] ) ? sanitize_key( (string) $client_context['spec_type'] ) : null;
 
 		$event_json = (string) ( $input['message'] ?? '' );
 		$history    = Session_Store::get_messages( $session_id );
 		$messages   = Prompt::messages( $history, $event_json );
 
 		$builder = wp_ai_client_prompt( $messages )
-			->using_system_instruction( Prompt::system_instruction() )
+			->using_system_instruction( Prompt::system_instruction( $spec_slug ) )
 			->using_max_tokens( self::MAX_TOKENS );
 
 		$preference = Prompt::model_preference();
@@ -98,6 +123,56 @@ class Handler {
 				'model' => $model,
 			),
 		);
+	}
+
+	/**
+	 * Enforce per-IP and global abuse caps using transient counters. Returns a
+	 * WP_Error (with a human message) when a limit is hit, true otherwise.
+	 *
+	 * @return true|\WP_Error
+	 */
+	private static function rate_limit() {
+		$rpm    = (int) ( defined( 'AGENT_SERVED_SITE_RPM_PER_IP' ) ? AGENT_SERVED_SITE_RPM_PER_IP : self::RPM_PER_IP );
+		$rph    = (int) ( defined( 'AGENT_SERVED_SITE_RPH_PER_IP' ) ? AGENT_SERVED_SITE_RPH_PER_IP : self::RPH_PER_IP );
+		$rpd    = (int) ( defined( 'AGENT_SERVED_SITE_RPD_GLOBAL' ) ? AGENT_SERVED_SITE_RPD_GLOBAL : self::RPD_GLOBAL );
+		$ip     = self::client_ip();
+		$minute = self::bump( 'ass_rl_m_' . md5( $ip ), MINUTE_IN_SECONDS );
+		$hour   = self::bump( 'ass_rl_h_' . md5( $ip ), HOUR_IN_SECONDS );
+		$day    = self::bump( 'ass_rl_d_global', DAY_IN_SECONDS );
+
+		if ( $minute > $rpm || $hour > $rph ) {
+			return new \WP_Error( 'agent_served_site_rate_limited', 'Estás generando páginas muy rápido. Esperá un momento y volvé a intentar.' );
+		}
+		if ( $day > $rpd ) {
+			return new \WP_Error( 'agent_served_site_quota', 'Esta demo alcanzó su límite diario de generaciones. Volvé mañana.' );
+		}
+		return true;
+	}
+
+	/**
+	 * Increment a transient counter within a window and return the new count.
+	 */
+	private static function bump( string $key, int $window ): int {
+		$count = (int) get_transient( $key );
+		++$count;
+		set_transient( $key, $count, $window );
+		return $count;
+	}
+
+	private static function client_ip(): string {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '0.0.0.0';
+		return filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : '0.0.0.0';
+	}
+
+	/**
+	 * A friendly on-brand "limit reached" body, shown instead of calling the LLM.
+	 */
+	private static function limit_page( string $message ): string {
+		return '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;margin:14vh auto;padding:2.5rem;text-align:center;color:#1b3a4b">'
+			. '<div style="font-size:3rem">⏳</div>'
+			. '<h1 style="margin:.5rem 0;font-weight:700">Pausa</h1>'
+			. '<p style="font-size:1.1rem;line-height:1.5;color:#475569">' . esc_html( $message ) . '</p>'
+			. '</div>';
 	}
 
 	/**

@@ -40,6 +40,7 @@ require_once AGENT_SERVED_SITE_PATH . 'includes/class-session-store.php';
 require_once AGENT_SERVED_SITE_PATH . 'includes/class-prompt.php';
 require_once AGENT_SERVED_SITE_PATH . 'includes/class-handler.php';
 require_once AGENT_SERVED_SITE_PATH . 'includes/class-shell.php';
+require_once AGENT_SERVED_SITE_PATH . 'includes/class-admin.php';
 
 add_action(
 	'init',
@@ -48,6 +49,10 @@ add_action(
 		Shell::register();
 	}
 );
+
+if ( is_admin() ) {
+	Admin::register();
+}
 
 /**
  * Use the agents-api conversation store for session history. The substrate ships

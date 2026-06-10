@@ -45,7 +45,8 @@
 			body: JSON.stringify({
 				agent: cfg.agent,
 				message: JSON.stringify(payload),
-				session_id: sessionId
+				session_id: sessionId,
+				client_context: { spec_type: cfg.specType || null }
 			})
 		})
 			.then(function (r) {
@@ -179,6 +180,18 @@
 				sendEvent({ event: 'input', action: action, field: name, value: value });
 			}, 700);
 		}, true);
+	}
+
+	// Site-type switcher: changing it reloads with ?type=<slug>, which starts a
+	// fresh session rendered from the chosen spec.
+	var typeSelect = document.getElementById('ass-type');
+	if (typeSelect) {
+		typeSelect.addEventListener('change', function () {
+			var url = new URL(window.location.href);
+			url.searchParams.set('served', '1');
+			url.searchParams.set('type', typeSelect.value);
+			window.location.href = url.toString();
+		});
 	}
 
 	// Kick off the first render.

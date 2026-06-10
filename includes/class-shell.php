@@ -34,11 +34,17 @@ class Shell {
 	}
 
 	private static function render(): void {
+		$requested = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( (string) $_GET['type'] ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public read-only demo selector.
+		$active    = Site_Spec::resolve_slug( $requested );
+		$presets   = Site_Spec::presets();
+
 		$config = wp_json_encode(
 			array(
 				'endpoint' => rest_url( 'agents-api/v1/chat' ),
 				'nonce'    => wp_create_nonce( 'wp_rest' ),
 				'agent'    => SLUG,
+				'specType' => $active,
+				'presets'  => $presets,
 			)
 		);
 
@@ -55,6 +61,14 @@ class Shell {
 <link rel="stylesheet" href="<?php echo esc_url( $css ); ?>">
 </head>
 <body>
+<div class="ass-switcher" title="<?php esc_attr_e( 'Switch site type', 'agent-served-site' ); ?>">
+	<label for="ass-type" aria-hidden="true">▾</label>
+	<select id="ass-type">
+		<?php foreach ( $presets as $slug => $label ) : ?>
+			<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $active, $slug ); ?>><?php echo esc_html( $label ); ?></option>
+		<?php endforeach; ?>
+	</select>
+</div>
 <div id="ass-status" class="ass-status" hidden>
 	<span class="ass-spinner" aria-hidden="true"></span>
 	<span id="ass-status-text">Generando…</span>

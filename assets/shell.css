@@ -16,6 +16,37 @@ html, body {
 	display: none;
 }
 
+.ass-switcher {
+	position: fixed;
+	top: 1rem;
+	left: 1rem;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: .25rem;
+	background: rgba(27, 58, 75, .92);
+	color: #fff;
+	padding: .35rem .6rem;
+	border-radius: 999px;
+	font: 13px/1.2 system-ui, -apple-system, sans-serif;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, .22);
+}
+
+.ass-switcher select {
+	appearance: none;
+	background: transparent;
+	border: 0;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	outline: none;
+}
+
+.ass-switcher select option {
+	color: #1b3a4b;
+}
+
 .ass-status {
 	position: fixed;
 	top: 1rem;
