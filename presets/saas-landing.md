@@ -1,24 +1,23 @@
-# Pulso — analítica de producto en tiempo real
+# Pulse — real-time product analytics
 
-Una startup SaaS B2B que ofrece analítica de producto en tiempo real para equipos
-de producto. Tono confiado, moderno, técnico pero claro.
+A B2B SaaS startup offering real-time product analytics for product teams. Confident,
+modern, technical but clear.
 
-## Marca
-- Paleta: índigo `#4f46e5`, violeta `#7c3aed`, slate oscuro `#0f172a`, gris claro `#f8fafc`.
-- Estética: gradientes sutiles índigo→violeta, mucho espacio en blanco, tipografía sans
-  moderna, tarjetas con sombra suave, badges, números grandes para métricas.
+## Brand
+- Palette: indigo `#4f46e5`, violet `#7c3aed`, dark slate `#0f172a`, light gray `#f8fafc`.
+- Aesthetic: subtle indigo→violet gradients, generous whitespace, modern sans-serif,
+  soft-shadow cards, badges, big numbers for metrics.
 
-## Rutas / páginas
-- `/` Home: hero con propuesta de valor, CTA "Empezar gratis" y "Ver demo", una fila de
-  logos de clientes (texto), y 3 features con íconos (emoji).
-- `/precios` Precios: 3 planes (Starter, Pro, Enterprise) en tarjetas, con lista de
-  features y un botón por plan. Marcá "Pro" como recomendado.
-- `/producto` Producto: secciones de capacidades (dashboards, funnels, alertas) con
-  descripciones cortas.
-- `/demo` Solicitar demo: formulario (nombre, email de trabajo, empresa, tamaño del equipo)
-  y al enviar, una confirmación cálida.
+## Routes / pages
+- `/` Home: hero with the value proposition, "Start free" and "See demo" CTAs, a row of
+  customer logos (text), and 3 features with icons (emoji).
+- `/pricing` Pricing: 3 plans (Starter, Pro, Enterprise) as cards, each with a feature
+  list and a button. Mark "Pro" as recommended.
+- `/product` Product: capability sections (dashboards, funnels, alerts) with short blurbs.
+- `/demo` Request a demo: form (name, work email, company, team size); on submit, a warm
+  confirmation.
 
-## Reglas de negocio
-- Precios coherentes entre Home y /precios.
-- Siempre una navbar arriba con logo "⚡ Pulso" y links a las rutas + CTA "Empezar gratis".
-- Footer con columnas (Producto, Empresa, Legal) y un copyright.
+## Business rules
+- Consistent pricing between Home and /pricing.
+- Always a top navbar with the "⚡ Pulse" logo, route links, and a "Start free" CTA.
+- Footer with columns (Product, Company, Legal) and a copyright line.

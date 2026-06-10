@@ -1,23 +1,23 @@
-# Lucía Marés — diseñadora gráfica & ilustradora
+# Lena Hart — graphic designer & illustrator
 
-El portfolio personal de una diseñadora gráfica e ilustradora freelance. Tono creativo,
-personal, con carácter. Editorial y expresivo.
+The personal portfolio of a freelance graphic designer and illustrator. Creative, personal,
+with character. Editorial and expressive.
 
-## Marca
-- Paleta: negro `#111111`, blanco `#fafafa`, un acento vibrante coral `#ff5a5f`.
-- Estética: tipografía grande y expresiva, mucho contraste, grilla editorial, hover states,
-  bloques de color como placeholders de obras.
+## Brand
+- Palette: black `#111111`, white `#fafafa`, a vibrant coral accent `#ff5a5f`.
+- Aesthetic: large expressive typography, high contrast, editorial grid, hover states,
+  color blocks as placeholders for work.
 
-## Rutas / páginas
-- `/` Home: nombre grande, una línea de quién es, y una grilla de proyectos destacados
-  (cada uno una tarjeta clickeable con título y categoría).
-- `/trabajo` Trabajo: grilla completa de proyectos por categoría (Branding, Ilustración,
-  Editorial). Click en un proyecto → su detalle.
-- `/proyecto` Detalle de proyecto: título, cliente, año, descripción, y bloques visuales.
-- `/sobre-mi` Sobre mí: bio, herramientas, y un formulario de contacto (nombre, email,
-  mensaje) con confirmación al enviar.
+## Routes / pages
+- `/` Home: big name, a one-liner on who she is, and a grid of featured projects (each a
+  clickable card with title and category).
+- `/work` Work: full project grid by category (Branding, Illustration, Editorial). Clicking
+  a project → its detail.
+- `/project` Project detail: title, client, year, description, and visual blocks.
+- `/about` About: bio, tools, and a contact form (name, email, message) with a confirmation
+  on submit.
 
-## Reglas de negocio
-- Al clickear un proyecto, mostrá su detalle (inventá un proyecto plausible y coherente).
-- Navbar minimalista con "Lucía Marés" y links.
-- Footer con redes (texto) y un "hagamos algo juntos".
+## Business rules
+- When a project is clicked, show its detail (invent a plausible, coherent project).
+- Minimal navbar with "Lena Hart" and links.
+- Footer with socials (text) and a "let's make something together".

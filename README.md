@@ -1,7 +1,8 @@
 # Agent-Served Site
 
 A WordPress plugin where **the website has no templates**. A short markdown spec
-(`site-spec.md`) is the entire source of truth. Every page is generated **on the
+(a bundled preset in [`presets/`](presets/), or a custom one) is the entire source
+of truth. Every page is generated **on the
 fly** by an AI agent that reacts to what the visitor does — page load, clicks,
 form submits, typing — and renders the HTML for the next page state. Navigation,
 a menu, a cart, a checkout form: all invented per-request by the model, with
@@ -21,7 +22,7 @@ It's a proof-of-concept of a "generative UI" / LLM-served site, built as a
 Browser shell (iframe)                     WordPress
 ─────────────────────                      ─────────
 load / click / submit  ──POST /chat──▶  agents-api  ──▶  agent-served-site handler
-                                        agents/chat        │  site-spec.md  +  session history  +  event
+                                        agents/chat        │  site spec  +  session history  +  event
                                         (canonical)        │            │
                                                            │            ▼
         rendered HTML  ◀──── reply ─────────┘     wp-ai-client → AI provider (Claude, …)
@@ -74,9 +75,12 @@ transient fallback when no store is registered. See
 
 ## Configure
 
-- **The site itself** lives in [`site-spec.md`](site-spec.md). Edit it to change
-  what the site *is* — brand, pages, rules. No code changes needed. You can also
-  swap it at runtime via the `agent_served_site_spec` filter.
+- **The site type** — what the site *is* (brand, pages, rules) is a markdown spec.
+  Bundled presets live in [`presets/`](presets/) (coffee shop, SaaS landing,
+  restaurant, portfolio). Pick the default and edit a custom spec under
+  **Settings → Agent-Served Site**. Visitors can switch live via the picker in the
+  shell or a `?type=<slug>` URL param. Programmatically, the `agent_served_site_spec`
+  filter can override the spec text.
 - **Model** — define `AGENT_SERVED_SITE_MODEL` in `wp-config.php` (a bare model id
   or `provider:model`). Default: `anthropic:claude-haiku-4-5-20251001`.
 

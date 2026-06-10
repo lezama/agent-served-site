@@ -18,7 +18,7 @@
 	var busy = false;
 
 	function showStatus(text) {
-		statusText.textContent = text || 'Generando…';
+		statusText.textContent = text || 'Generating…';
 		statusEl.hidden = false;
 	}
 
@@ -31,7 +31,7 @@
 			return;
 		}
 		busy = true;
-		showStatus(payload.event === 'load' ? 'Construyendo el sitio…' : 'Generando…');
+		showStatus(payload.event === 'load' ? 'Building the site…' : 'Generating…');
 
 		var headers = { 'Content-Type': 'application/json' };
 		if (cfg.nonce) {
@@ -75,7 +75,7 @@
 
 	function renderHtml(bodyHtml) {
 		var doc =
-			'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">' +
+			'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
 			'<meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' +
 			bodyHtml +
 			'</body></html>';
@@ -90,8 +90,8 @@
 		var msg = (body && (body.message || body.code)) ? (body.message || body.code) : 'Error desconocido';
 		renderHtml(
 			'<div style="font-family:system-ui;padding:2.5rem;max-width:620px;margin:0 auto;color:#1b3a4b">' +
-			'<h1 style="color:#e76f51">Algo salió mal</h1>' +
-			'<p>El agente no pudo renderizar esta página.</p>' +
+			'<h1 style="color:#e76f51">Something went wrong</h1>' +
+			'<p>The agent could not render this page.</p>' +
 			'<pre style="white-space:pre-wrap;background:#f3ece0;padding:1rem;border-radius:8px">' +
 			escapeHtml(msg) +
 			'</pre></div>'

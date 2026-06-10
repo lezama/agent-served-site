@@ -1,23 +1,21 @@
-# Tostadero Polonio — café de especialidad
+# Driftwood Coffee Roasters — specialty coffee
 
-Somos un tostadero y cafetería de especialidad en La Paloma, Uruguay. Tono cálido, cercano,
-un poco costero. Diseño con personalidad y mucho aire.
+A specialty coffee roaster and café on the coast. Warm, welcoming, a little salty-air
+coastal. Polished design with lots of breathing room.
 
-## Marca
-- Paleta: arena `#e8dcc8`, mar profundo `#1b3a4b`, coral `#e76f51`, blanco hueso `#fbf7f0`.
-- Tipografía: títulos con serif elegante (ej. Georgia/serif), cuerpo sans-serif del sistema.
-- Estética: bordes redondeados suaves, sombras sutiles, emojis o bloques de color en vez de fotos.
+## Brand
+- Palette: sand `#e8dcc8`, deep sea `#1b3a4b`, coral `#e76f51`, bone white `#fbf7f0`.
+- Typography: elegant serif for headings, system sans-serif for body.
+- Aesthetic: soft rounded corners, subtle shadows, emoji or color blocks instead of photos.
 
-## Rutas / páginas
-- `/` Home: hero con el nombre, una frase que enamore, y dos CTAs: "Ver el menú" y "Hacer un pedido".
-- `/menu` Menú: cafés (espresso, flat white, cold brew, filtrado V60) y pastelería, con precios en
-  pesos uruguayos ($). Cada café con un botón "Agregar al pedido".
-- `/nosotros` Nuestra historia: tostado artesanal, origen de los granos, el faro de Cabo Polonio.
-- `/pedir` Pedido: formulario simple (nombre, café elegido, cantidad, retiro en local o envío).
-  Al enviar, mostrar una confirmación con el resumen del pedido y un mensaje cálido.
+## Routes / pages
+- `/` Home: hero with the name, a tagline that sells the vibe, and two CTAs: "See the menu" and "Order now".
+- `/menu` Menu: coffees (espresso, flat white, cold brew, V60 pour-over) and pastries, with prices in USD ($). Each coffee has an "Add to order" button.
+- `/about` Our story: artisan roasting, bean origins, the coast.
+- `/order` Order: a simple form (name, chosen coffee, quantity, pickup or delivery). On submit, show a confirmation with the order summary and a warm message.
 
-## Reglas de negocio
-- Mantené el pedido en mente según lo que el usuario fue agregando (mostralo en `/pedir`).
-- Precios coherentes entre todas las páginas.
-- Siempre una barra de navegación arriba con links a las rutas principales.
-- Footer con horarios (mar–dom 8–20h) y dirección (Av. Solari, La Paloma).
+## Business rules
+- Keep the order in mind as the visitor adds items (show it on `/order`).
+- Consistent prices across all pages.
+- Always a top navigation bar with links to the main routes.
+- Footer with hours (Tue–Sun, 8am–8pm) and address (12 Shoreline Ave).

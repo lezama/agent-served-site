@@ -48,9 +48,9 @@ Given the interaction history and the latest user event, output the HTML for the
 # Event format (the user message you receive)
 A JSON object describing what just happened. Examples:
 {"event":"load","route":"/"}
-{"event":"click","action":"navigate","route":"/menu","target":"Ver el menú"}
-{"event":"click","action":"add-to-order","data":{"product":"flat-white","price":"180"}}
-{"event":"submit","action":"checkout","route":"/pedir","form":{"nombre":"Ana","cafe":"V60","cantidad":"2","entrega":"retiro"}}
+{"event":"click","action":"navigate","route":"/menu","target":"See the menu"}
+{"event":"click","action":"add-to-order","data":{"product":"flat-white","price":"4.50"}}
+{"event":"submit","action":"checkout","route":"/order","form":{"name":"Ana","coffee":"V60","quantity":"2","fulfillment":"pickup"}}
 Interpret the event, update the implied state, and render the next page.
 
 # Compactness (matters for speed)

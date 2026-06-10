@@ -141,10 +141,10 @@ class Handler {
 		$day    = self::bump( 'ass_rl_d_global', DAY_IN_SECONDS );
 
 		if ( $minute > $rpm || $hour > $rph ) {
-			return new \WP_Error( 'agent_served_site_rate_limited', 'Estás generando páginas muy rápido. Esperá un momento y volvé a intentar.' );
+			return new \WP_Error( 'agent_served_site_rate_limited', 'You are generating pages too quickly. Hold on a moment and try again.' );
 		}
 		if ( $day > $rpd ) {
-			return new \WP_Error( 'agent_served_site_quota', 'Esta demo alcanzó su límite diario de generaciones. Volvé mañana.' );
+			return new \WP_Error( 'agent_served_site_quota', 'This demo has reached its daily generation limit. Come back tomorrow.' );
 		}
 		return true;
 	}
@@ -170,7 +170,7 @@ class Handler {
 	private static function limit_page( string $message ): string {
 		return '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;margin:14vh auto;padding:2.5rem;text-align:center;color:#1b3a4b">'
 			. '<div style="font-size:3rem">⏳</div>'
-			. '<h1 style="margin:.5rem 0;font-weight:700">Pausa</h1>'
+			. '<h1 style="margin:.5rem 0;font-weight:700">Hold on</h1>'
 			. '<p style="font-size:1.1rem;line-height:1.5;color:#475569">' . esc_html( $message ) . '</p>'
 			. '</div>';
 	}

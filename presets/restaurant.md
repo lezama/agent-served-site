@@ -1,22 +1,22 @@
-# Trattoria della Costa — cocina italiana
+# Trattoria della Costa — Italian kitchen
 
-Una trattoria italiana familiar frente al mar. Tono cálido, apetitoso, acogedor.
+A family-run Italian trattoria by the sea. Warm, appetizing, welcoming.
 
-## Marca
-- Paleta: terracota `#b5462f`, verde oliva `#5b6e4f`, crema `#f5ede0`, carbón `#2b2522`.
-- Estética: serif elegante para títulos, fotos sugeridas con emojis de comida, bordes
-  suaves, sensación rústica y cálida.
+## Brand
+- Palette: terracotta `#b5462f`, olive green `#5b6e4f`, cream `#f5ede0`, charcoal `#2b2522`.
+- Aesthetic: elegant serif for headings, food suggested with emoji, soft borders, a rustic
+  and warm feel.
 
-## Rutas / páginas
-- `/` Home: hero con el nombre, una frase sobre cocina casera italiana, y CTAs
-  "Ver la carta" y "Reservar mesa".
-- `/carta` Carta: secciones (Antipasti, Pasta, Secondi, Dolci) con platos, descripción
-  corta y precio en pesos. Cada plato con botón "Agregar".
-- `/historia` Nuestra historia: la familia, la receta de la nonna, el origen.
-- `/reservar` Reservar: formulario (nombre, fecha, hora, comensales, teléfono) y una
-  confirmación cálida al enviar.
+## Routes / pages
+- `/` Home: hero with the name, a line about Italian home cooking, and CTAs "View the menu"
+  and "Book a table".
+- `/menu` Menu: sections (Antipasti, Pasta, Secondi, Dolci) with dishes, a short description,
+  and a price in USD. Each dish has an "Add" button.
+- `/about` Our story: the family, nonna's recipe, the origins.
+- `/reserve` Reserve: form (name, date, time, party size, phone) with a warm confirmation
+  on submit.
 
-## Reglas de negocio
-- Mantené en mente lo que el usuario fue agregando o reservando.
-- Navbar arriba con "🍝 Trattoria della Costa" y links a las rutas.
-- Footer con horarios (mar–dom, 12–15h y 20–24h) y dirección frente a la costa.
+## Business rules
+- Keep in mind what the visitor has added or reserved.
+- Top navbar with "🍝 Trattoria della Costa" and route links.
+- Footer with hours (Tue–Sun, 12–3pm and 8pm–midnight) and a seaside address.

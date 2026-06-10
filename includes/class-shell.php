@@ -53,7 +53,7 @@ class Shell {
 
 		header( 'Content-Type: text/html; charset=utf-8' );
 		?><!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -71,7 +71,7 @@ class Shell {
 </div>
 <div id="ass-status" class="ass-status" hidden>
 	<span class="ass-spinner" aria-hidden="true"></span>
-	<span id="ass-status-text">Generando…</span>
+	<span id="ass-status-text">Generating…</span>
 </div>
 <iframe id="ass-frame" title="Agent-served content" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
 <script>window.ASS_CONFIG = <?php echo $config; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode is safe. ?>;</script>
