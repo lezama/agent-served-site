@@ -54,13 +54,10 @@ class Handler {
 			);
 		}
 
-		$session_id = (string) ( $input['session_id'] ?? '' );
-		if ( '' === $session_id ) {
-			$session_id = wp_generate_uuid4();
-		}
+		$session_id = Session_Store::ensure( (string) ( $input['session_id'] ?? '' ) );
 
 		$event_json = (string) ( $input['message'] ?? '' );
-		$history    = Session_Store::get( $session_id );
+		$history    = Session_Store::get_messages( $session_id );
 		$messages   = Prompt::messages( $history, $event_json );
 
 		$builder = wp_ai_client_prompt( $messages )
@@ -77,12 +74,20 @@ class Handler {
 			return $result;
 		}
 
-		$html = self::strip_fences( (string) $result->toText() );
+		$html  = self::strip_fences( (string) $result->toText() );
+		$model = is_array( $preference ) ? ( $preference[1] ?? '' ) : (string) $preference;
 
-		// Persist the turn. User events verbatim (they carry the state);
-		// a compact note for the render to keep history small.
-		Session_Store::append( $session_id, 'user', $event_json );
-		Session_Store::append( $session_id, 'assistant', self::render_note( $event_json, $html ) );
+		// Persist the turn. User events verbatim (they carry the state) plus a
+		// compact note for the render to keep history small.
+		$history[] = array(
+			'role'    => 'user',
+			'content' => $event_json,
+		);
+		$history[] = array(
+			'role'    => 'assistant',
+			'content' => self::render_note( $event_json, $html ),
+		);
+		Session_Store::set_messages( $session_id, $history, array( 'model' => $model ) );
 
 		return array(
 			'session_id' => $session_id,
@@ -90,7 +95,7 @@ class Handler {
 			'completed'  => true,
 			'metadata'   => array(
 				'agent' => SLUG,
-				'model' => is_array( $preference ) ? ( $preference[1] ?? '' ) : (string) $preference,
+				'model' => $model,
 			),
 		);
 	}

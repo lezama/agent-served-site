@@ -44,12 +44,18 @@ load / click / submit  ──POST /chat──▶  agents-api  ──▶  agent-s
 
 | Layer | Owns |
 |-------|------|
-| **`agents-api`** (substrate) | The canonical `agents/chat` contract, the REST route, the handler-dispatch filter, session/run plumbing. |
+| **`agents-api`** (substrate) | The canonical `agents/chat` contract, the REST route, the handler-dispatch filter, session/run plumbing, and the **conversation store** (transcript persistence). |
 | **`wp-ai-client`** (WP 7.0 core) | Provider/model prompt execution. |
-| **This plugin** (consumer) | The site spec, prompt assembly, per-session history, the chat handler, and the browser shell. |
+| **This plugin** (consumer) | The site spec, prompt assembly, the chat handler, and the browser shell. |
 
-`agents-api` ships no AI provider and no chat runtime on purpose — the consumer
-brings them. This plugin *is* that consumer.
+`agents-api` ships no AI provider and no chat *runtime* on purpose — the consumer
+brings those. This plugin *is* that consumer.
+
+Session history is **not** reinvented here: it's persisted through agents-api's
+conversation store (resolved via the `wp_agent_conversation_store` filter — the
+built-in CPT store, enabled by this plugin, or a host's own store), with a
+transient fallback when no store is registered. See
+[`includes/class-session-store.php`](includes/class-session-store.php).
 
 ## Requirements
 

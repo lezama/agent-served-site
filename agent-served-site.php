@@ -50,6 +50,14 @@ add_action(
 );
 
 /**
+ * Use the agents-api conversation store for session history. The substrate ships
+ * a CPT-backed store but leaves it opt-in; enable it so a bare agents-api install
+ * persists transcripts. A host that registers its own store still wins. If no
+ * store ends up registered, Session_Store falls back to a transient.
+ */
+add_filter( 'agents_api_enable_default_conversation_store', '__return_true' );
+
+/**
  * Generating a full styled page in one synchronous call takes longer than the
  * default request timeout. Raise it so a render completes (no streaming in v1).
  */
