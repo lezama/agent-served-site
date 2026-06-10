@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Agent-Served Site
  * Description: PoC — a website with no templates. A short site spec drives an agent that renders every page on the fly, reacting to clicks, typing, and navigation. Built on agents-api (canonical agents/chat) + wp-ai-client.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires at least: 7.0
  * Requires PHP: 8.1
  * Author: Miguel Lezama
@@ -15,7 +15,7 @@ namespace AgentServedSite;
 defined( 'ABSPATH' ) || exit;
 
 const SLUG    = 'served-site';
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 
 define( 'AGENT_SERVED_SITE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AGENT_SERVED_SITE_URL', plugin_dir_url( __FILE__ ) );
